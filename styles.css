@@ -62,3 +62,48 @@ h1 { margin: 0; font-size: clamp(29px, 8vw, 37px); line-height: 1.08; letter-spa
 @media (min-width: 700px) { .app-shell { margin-top: 22px; margin-bottom: 22px; min-height: min(850px, calc(100vh - 44px)); border: 1px solid #f1e9e2; border-radius: 30px; background: rgba(255,251,247,.72); box-shadow: 0 20px 70px rgba(67,48,84,.1); } .bottom-nav { right: max(0px, calc((100vw - 520px)/2)); bottom: 22px; left: max(0px, calc((100vw - 520px)/2)); border-radius: 0 0 30px 30px; } }
 @media (max-width: 370px) { .app-shell { padding-right: 14px; padding-left: 14px; }.hero-home { padding-left: 18px; }.mascot { right: -8px; transform: scale(.88); transform-origin: right center; }.hero-copy { width: 70%; }.project-card { gap: 7px; padding: 8px; }.project-card .status-pill { padding: 5px 7px; font-size: 8px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Small, calm motion that keeps the interface readable and comfortable. */
+.screen.active { animation: screen-arrive .42s cubic-bezier(.2,.72,.24,1) both; }
+.screen.active > * { animation: block-arrive .46s cubic-bezier(.2,.72,.24,1) both; }
+.screen.active > *:nth-child(1) { animation-delay: 25ms; }
+.screen.active > *:nth-child(2) { animation-delay: 70ms; }
+.screen.active > *:nth-child(3) { animation-delay: 115ms; }
+.screen.active > *:nth-child(4) { animation-delay: 160ms; }
+.screen.active > *:nth-child(5) { animation-delay: 205ms; }
+.quick-card, .tool-card, .project-card, .catalog-item, .service-row, .settings-list button { animation: card-arrive .42s cubic-bezier(.2,.72,.24,1) both; }
+.quick-card:nth-child(2), .tool-card:nth-child(2), .project-card:nth-child(2), .catalog-item:nth-child(2), .service-row:nth-child(2), .settings-list button:nth-child(2) { animation-delay: 45ms; }
+.quick-card:nth-child(3), .tool-card:nth-child(3), .project-card:nth-child(3), .catalog-item:nth-child(3), .service-row:nth-child(3), .settings-list button:nth-child(3) { animation-delay: 90ms; }
+.quick-card:nth-child(4), .tool-card:nth-child(4), .project-card:nth-child(4), .catalog-item:nth-child(4), .service-row:nth-child(4), .settings-list button:nth-child(4) { animation-delay: 135ms; }
+.tool-card:nth-child(5), .project-card:nth-child(5) { animation-delay: 180ms; }
+.tool-card:nth-child(6) { animation-delay: 225ms; }
+.mascot .bot-head { animation: bot-float 3.8s ease-in-out infinite; }
+.mascot .bot-body { animation: bot-float 3.8s ease-in-out 180ms infinite; }
+.mascot-orbit { animation: orbit-breathe 3.5s ease-in-out infinite alternate; }
+.mascot-spark { animation: sparkle 2.7s ease-in-out infinite; transform-origin: center; }
+.spark-two { animation-delay: 850ms; }
+.promo-art { animation: art-float 7s ease-in-out infinite; }
+.catalog-art { animation: art-float 8s ease-in-out infinite reverse; }
+.primary-button, .send-button, .white-button, .dark-button, .icon-button, .filter-chip, .chat-chip { transition: transform .18s ease, box-shadow .22s ease, filter .18s ease, background-color .18s ease; }
+.primary-button:hover, .send-button:hover, .white-button:hover, .dark-button:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 10px 20px rgba(105,66,227,.2); }
+.icon-button:hover { transform: rotate(-7deg) scale(1.05); }
+.quick-card, .tool-card, .project-card, .catalog-item { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.quick-card:hover, .tool-card:hover, .project-card:hover, .catalog-item:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(89,61,110,.11); border-color: rgba(112,72,237,.18); }
+.quick-card:active, .tool-card:active, .catalog-item:active, .nav-item:active { transform: scale(.975); }
+.nav-item.active > span { animation: nav-pop .32s cubic-bezier(.2,.85,.25,1.35) both; }
+.nav-item.active { transition: color .2s ease, background-color .2s ease; }
+.composer:focus-within { transition: box-shadow .25s ease, border-color .25s ease; }
+.toast.show { animation: toast-in .24s cubic-bezier(.2,.72,.24,1) both; }
+@keyframes screen-arrive { from { opacity: 0; transform: translateY(8px) scale(.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes block-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes card-arrive { from { opacity: 0; transform: translateY(9px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes bot-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+@keyframes orbit-breathe { from { opacity: .48; filter: drop-shadow(0 0 2px rgba(159,112,255,.15)); } to { opacity: .88; filter: drop-shadow(0 0 8px rgba(159,112,255,.42)); } }
+@keyframes sparkle { 0%, 100% { opacity: .62; scale: .88; } 50% { opacity: 1; scale: 1.12; } }
+@keyframes art-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes nav-pop { 0% { transform: scale(.8); } 72% { transform: scale(1.14); } 100% { transform: scale(1); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@media (hover: none) { .quick-card:hover, .tool-card:hover, .project-card:hover, .catalog-item:hover { transform: none; box-shadow: 0 5px 16px rgba(78,58,89,.04); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
