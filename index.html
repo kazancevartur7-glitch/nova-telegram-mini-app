@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="NOVA — ваш AI-помощник в Telegram.">
+  <title>NOVA — помощник</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="NOVA, начало">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>NOVA</span>
+      </a>
+      <span class="connection"><i></i> AI-ПОМОЩНИК</span>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="heading">
+        <p class="eyebrow">ВАШ ЛИЧНЫЙ ПОМОЩНИК</p>
+        <h1 id="heading">Чем помочь<br><span>сегодня?</span></h1>
+        <p class="subhead">Напишите задачу своими словами. NOVA ответит прямо в этом чате.</p>
+      </section>
+
+      <section class="suggestions" aria-label="Примеры запросов">
+        <button class="suggestion" type="button" data-prompt="Составь короткий план на сегодня из трёх шагов.">
+          <span class="suggestion-icon" aria-hidden="true">✦</span>
+          <span><b>Составить план</b><small>Разложить задачу по шагам</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="suggestion" type="button" data-prompt="Помоги придумать структуру сайта для моего проекта. Сначала задай один уточняющий вопрос.">
+          <span class="suggestion-icon" aria-hidden="true">⌘</span>
+          <span><b>Придумать сайт</b><small>Структура и идеи для проекта</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="suggestion" type="button" data-prompt="Объясни простыми словами, как работает локальная языковая модель.">
+          <span class="suggestion-icon" aria-hidden="true">◌</span>
+          <span><b>Разобраться в теме</b><small>Попросить простое объяснение</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </section>
+
+      <form class="composer" id="prompt-form">
+        <label class="visually-hidden" for="prompt">Запрос для NOVA</label>
+        <textarea id="prompt" name="prompt" rows="3" maxlength="2000" placeholder="Напишите запрос для NOVA…" required></textarea>
+        <div class="composer-bottom">
+          <span id="counter">0 / 2000</span>
+          <button class="send-button" id="send-button" type="submit">
+            <span>Отправить</span><span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </form>
+
+      <p class="note" id="status" role="status">Запрос отправится боту и вернётся ответом в этот чат.</p>
+    </main>
+
+    <footer class="footer"><span>ЛИЧНОЕ ПРОСТРАНСТВО NOVA</span><span>v1.0</span></footer>
+  </div>
+</body>
+</html>
