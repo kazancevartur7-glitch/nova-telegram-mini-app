@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff8f1">
-  <meta name="description" content="NOVA — личное пространство для идей, проектов и AI-инструментов.">
-  <title>NOVA — AI-пространство</title>
+  <meta name="theme-color" content="#fffaf4">
+  <meta name="description" content="NOVA — личное пространство для идей и проектов.">
+  <title>NOVA — идеи в дело</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="NOVA — главная"><span class="brand-spark">✦</span> NOVA</a>
+      <a class="brand" href="#home" aria-label="NOVA — главная"><span class="brand-spark">✦</span><span>NOVA</span></a>
       <div class="top-actions">
-        <button class="icon-button" type="button" data-action="notifications" aria-label="Уведомления">♧</button>
+        <button class="icon-button bell-button" type="button" data-action="notifications" aria-label="Уведомления"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
         <button class="avatar avatar-small" type="button" data-screen-link="profile" aria-label="Открыть профиль"><span id="avatar-initial">N</span></button>
       </div>
     </header>
@@ -27,98 +27,105 @@
       <section class="screen active" id="screen-home" data-screen="home" aria-labelledby="home-title">
         <section class="hero hero-home">
           <div class="hero-copy">
-            <p class="eyebrow">ТВОЙ AI-ПОМОЩНИК</p>
+            <p class="eyebrow"><span class="online-dot"></span> ТВОЙ AI-ПОМОЩНИК</p>
             <h1 id="home-title">Привет,<br><span id="greeting-name">друг</span>!</h1>
-            <p class="hero-sub">Твоя NOVA — рядом, когда появляются большие идеи <span>✦</span></p>
-            <button class="primary-button start-button" type="button" data-action="start">▶ <span>Начать работу</span> <span>›</span></button>
+            <p class="hero-sub">Есть идея? Давай превратим её в первый понятный шаг.</p>
+            <button class="primary-button start-button" type="button" data-action="start"><span class="play-icon">▶</span><span>Начать работу</span><span class="button-arrow">↗</span></button>
           </div>
-          <div class="mascot" aria-hidden="true"><div class="mascot-orbit orbit-one"></div><div class="mascot-orbit orbit-two"></div><div class="mascot-spark spark-one">✦</div><div class="mascot-spark spark-two">✧</div><div class="bot-antenna"></div><div class="bot-head"><span class="bot-ear ear-left"></span><span class="bot-ear ear-right"></span><div class="bot-face"><i></i><i></i></div></div><div class="bot-neck"></div><div class="bot-body"></div></div>
+          <div class="mascot-stage" aria-hidden="true">
+            <div class="mascot-halo"></div><span class="mascot-star star-left">✦</span><span class="mascot-star star-right">✧</span>
+            <svg class="nova-mascot" viewBox="0 0 250 250" role="img">
+              <defs><linearGradient id="orb" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#a994ff"/><stop offset="1" stop-color="#6546db"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#292536"/><stop offset="1" stop-color="#17151d"/></linearGradient></defs>
+              <ellipse cx="125" cy="224" rx="67" ry="13" fill="#7b6a58" opacity=".15"/><path d="M124 36c-3-17-12-24-25-22 11 8 13 17 10 29M132 37c5-14 16-18 29-13-12 4-17 11-17 21" fill="none" stroke="#6748d5" stroke-width="7" stroke-linecap="round"/><circle cx="99" cy="15" r="7" fill="#8b6bec"/><circle cx="160" cy="22" r="7" fill="#b9a7ff"/><path d="M81 63c0-12 9-21 21-21h48c12 0 21 9 21 21v19H81z" fill="url(#orb)"/><rect x="40" y="69" width="170" height="117" rx="48" fill="url(#orb)"/><rect x="54" y="82" width="142" height="87" rx="36" fill="url(#glass)"/><path d="M82 124c0-10 7-17 15-17s15 7 15 17-7 17-15 17-15-7-15-17Zm56 0c0-10 7-17 15-17s15 7 15 17-7 17-15 17-15-7-15-17Z" fill="#d9d2ff"/><path d="M91 123c4-5 9-5 13 0m43 0c4-5 9-5 13 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="m61 183-16 20h42l9-15m70 0 10 15h40l-17-20" fill="#6748d5"/><rect x="84" y="183" width="82" height="37" rx="18" fill="#8265e8"/><path d="m111 201 10 10 20-21" fill="none" stroke="#f7edff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="hero-note"><span class="note-mark">✦</span><span>Не знаешь, с чего начать? Просто расскажи мне.</span></div>
         </section>
 
-        <section class="section-block">
-          <div class="section-heading"><h2>Что создаём сегодня?</h2><button class="text-link" type="button" data-screen-link="tools">Все инструменты <span>›</span></button></div>
-          <div class="quick-grid">
-            <button class="quick-card lilac" type="button" data-prompt="Помоги создать сайт. Сначала предложи структуру и уточни, что важно учесть."><span class="quick-icon">◎</span><b>Создать<br>сайт</b><span class="quick-arrow">→</span></button>
-            <button class="quick-card peach" type="button" data-prompt="Помоги придумать концепцию изображения: предложи три визуальные идеи и подробные описания для генератора."><span class="quick-icon">▧</span><b>Генерация<br>изображений</b><span class="quick-arrow">→</span></button>
-            <button class="quick-card pink" type="button" data-prompt="Предложи идею AI-агента для моей задачи и распиши безопасный план его работы."><span class="quick-icon">◉</span><b>AI-агенты</b><span class="quick-arrow">→</span></button>
-            <button class="quick-card mint" type="button" data-prompt="Помоги найти повторяющуюся задачу, которую можно автоматизировать, и составь план автоматизации."><span class="quick-icon">ϟ</span><b>Автоматизация</b><span class="quick-arrow">→</span></button>
+        <section class="section-block superpowers-section">
+          <div class="section-heading"><h2>Мои суперсилы</h2><button class="text-link" type="button" data-screen-link="catalog">Нажми — покажу <span>↗</span></button></div>
+          <div class="power-grid">
+            <button class="power-card sage" type="button" data-prompt="Помоги составить список дел из этой задачи. Разбей её на простые шаги: "><span class="power-title">Порядок<br>и планы</span><span class="power-subtitle">разложу всё по шагам</span><span class="round-arrow">↗</span><span class="power-art art-planner" aria-hidden="true"><span class="mini-face">⌣<i></i></span><span class="sticky s-one">✓</span><span class="sticky s-two">1·2·3</span></span></button>
+            <button class="power-card lavender" type="button" data-prompt="Помоги придумать и спланировать сайт. Сначала уточни цель и аудиторию: "><span class="power-title">Сайты</span><span class="power-subtitle">от идеи до структуры</span><span class="round-arrow">↗</span><span class="power-art art-web" aria-hidden="true"><span class="browser-window"><i></i><i></i><i></i><b></b><em></em></span><span class="web-star">✦</span></span></button>
+            <button class="power-card yellow" type="button" data-prompt="Помоги найти товар по моим условиям. Сначала уточни бюджет и важные характеристики: "><span class="power-title">Умный<br>выбор</span><span class="power-subtitle">сравню варианты по условиям</span><span class="round-arrow">↗</span><span class="power-art art-shop" aria-hidden="true"><span class="basket">▱</span><span class="shop-spark">✧</span></span></button>
+            <button class="power-card sky" type="button" data-prompt="Помоги написать или улучшить текст. Вот задача и черновик: "><span class="power-title">Тексты<br>и идеи</span><span class="power-subtitle">подберу слова и направление</span><span class="round-arrow">↗</span><span class="power-art art-writing" aria-hidden="true"><span class="paper">Aa</span><span class="pen">╱</span></span></button>
           </div>
         </section>
 
         <section class="section-block recent-block">
-          <div class="section-heading"><h2>Недавние проекты</h2><button class="text-link" type="button" data-screen-link="projects">Все <span>›</span></button></div>
-          <div class="project-row"><div class="project-thumb thumb-house">⌂</div><div class="project-info"><b>NOVA TECH</b><small>Интернет-магазин · демо</small></div><span class="status-pill done">Готово</span><span class="row-more">···</span></div>
-          <div class="project-row"><div class="project-thumb thumb-flower">✿</div><div class="project-info"><b>Весенняя галерея</b><small>Концепция · демо</small></div><span class="status-pill working">В работе</span><span class="row-more">···</span></div>
+          <div class="section-heading"><h2>Недавние проекты</h2><button class="text-link" type="button" data-action="all-projects">Все <span>›</span></button></div>
+          <article class="project-row"><div class="project-thumb thumb-house"><span>⌂</span></div><div class="project-info"><b>NOVA TECH</b><small>Интернет-магазин · пример</small></div><span class="status-pill done">Демо</span><span class="row-more">···</span></article>
+          <article class="project-row"><div class="project-thumb thumb-flower"><span>✿</span></div><div class="project-info"><b>Весенняя галерея</b><small>Визуальная идея · пример</small></div><span class="status-pill working">Идея</span><span class="row-more">···</span></article>
         </section>
       </section>
 
-      <section class="screen" id="screen-tools" data-screen="tools" aria-labelledby="tools-title">
-        <div class="page-heading"><div><p class="eyebrow">ИДЕИ СТАНОВЯТСЯ ПРОЕКТАМИ</p><h1 id="tools-title">Инструменты</h1></div><button class="icon-button" type="button" data-action="search" aria-label="Найти инструмент">⌕</button></div>
-        <section class="promo-card tools-promo"><div class="promo-copy"><p class="eyebrow">ТВОЯ ТВОРЧЕСКАЯ СТУДИЯ</p><h2>Мощные AI-инструменты<br>для ваших идей</h2><p>Выбирай и создавай — NOVA поможет с первым шагом.</p><button class="white-button" type="button" data-scroll-tools>Открыть все <span>→</span></button></div><div class="promo-art" aria-hidden="true"><span class="art-loop">∞</span><span class="art-star">✦</span></div></section>
-        <div class="filter-row" role="group" aria-label="Категория инструмента"><button class="filter-chip selected" data-filter="all" type="button">Все</button><button class="filter-chip" data-filter="creative" type="button">Творчество</button><button class="filter-chip" data-filter="dev" type="button">Разработка</button><button class="filter-chip" data-filter="business" type="button">Бизнес</button></div>
-        <div class="tool-grid" id="tool-grid">
-          <button class="tool-card" type="button" data-category="creative" data-prompt="Помоги придумать стиль и три концепции для изображения на тему: "><span class="tool-icon palette">●</span><b>Генератор<br>изображений</b><small>Создавай шедевры</small></button>
-          <button class="tool-card" type="button" data-category="dev" data-prompt="Помоги разработать веб-проект: уточни цель и предложи структуру, стек и первый план реализации."><span class="tool-icon code">‹›</span><b>Веб-разработчик</b><small>Пиши код с помощью ИИ</small></button>
-          <button class="tool-card" type="button" data-category="business" data-prompt="Проанализируй текст или идею и подготовь краткое резюме с основными выводами: "><span class="tool-icon doc">▤</span><b>Анализ текста</b><small>Суммируй и анализируй</small></button>
-          <button class="tool-card" type="button" data-category="creative" data-prompt="Придумай сценарий короткого видео на тему: "><span class="tool-icon video">▶</span><b>Генератор видео</b><small>Превращай идеи в видео</small></button>
-          <button class="tool-card" type="button" data-category="business" data-prompt="Составь пошаговый план проекта: цель, этапы, ресурсы и критерии успеха. Идея проекта: "><span class="tool-icon plan">↗</span><b>План проекта</b><small>От идеи к результату</small></button>
-          <button class="tool-card" type="button" data-category="dev" data-prompt="Помоги найти повторяющийся процесс и предложи безопасную схему его автоматизации: "><span class="tool-icon auto">ϟ</span><b>Автоматизация</b><small>Упрощай рутинные задачи</small></button>
-        </div>
-      </section>
-
-      <section class="screen" id="screen-projects" data-screen="projects" aria-labelledby="projects-title">
-        <div class="page-heading"><div><p class="eyebrow">ТВОИ ИДЕИ В ДЕЙСТВИИ</p><h1 id="projects-title">Мои проекты</h1></div><button class="icon-button plus-button" type="button" data-action="new-project" aria-label="Новый проект">＋</button></div>
-        <div class="stats-card"><div><span class="stat-icon folder">▰</span><b>4</b><small>Всего проектов</small></div><i></i><div><span class="stat-icon star">★</span><b>2</b><small>Активных</small></div></div>
-        <p class="demo-caption">Примеры проектов</p>
-        <div class="project-list">
-          <article class="project-card"><div class="project-thumb thumb-house">⌂</div><div class="project-info"><b>NOVA TECH</b><small>Сайт магазина</small><span class="project-time">Недавно</span></div><span class="status-pill done">Готово</span><button class="row-more" type="button" aria-label="Меню проекта NOVA TECH">···</button></article>
-          <article class="project-card"><div class="project-thumb thumb-flower">✿</div><div class="project-info"><b>Весенняя галерея</b><small>Коллекция изображений</small><span class="project-time">Недавно</span></div><span class="status-pill working">В работе</span><button class="row-more" type="button" aria-label="Меню проекта Весенняя галерея">···</button></article>
-          <article class="project-card"><div class="project-thumb thumb-chart">▥</div><div class="project-info"><b>Аналитика продаж</b><small>Идея и план</small><span class="project-time">На этой неделе</span></div><span class="status-pill plan-pill">План</span><button class="row-more" type="button" aria-label="Меню проекта Аналитика продаж">···</button></article>
-          <article class="project-card"><div class="project-thumb thumb-space">✦</div><div class="project-info"><b>AI-помощник</b><small>Персональный проект</small><span class="project-time">Недавно</span></div><span class="status-pill done">Готово</span><button class="row-more" type="button" aria-label="Меню проекта AI-помощник">···</button></article>
-        </div>
-        <button class="primary-button full-button" type="button" data-action="new-project">＋ <span>Создать проект</span></button>
-      </section>
-
       <section class="screen" id="screen-catalog" data-screen="catalog" aria-labelledby="catalog-title">
-        <div class="page-heading"><div><p class="eyebrow">ОТКРОЙ НОВЫЕ ВОЗМОЖНОСТИ</p><h1 id="catalog-title">Каталог</h1></div><button class="icon-button" type="button" data-action="search" aria-label="Поиск">⌕</button></div>
-        <section class="promo-card catalog-promo"><div class="promo-copy"><p class="eyebrow">NOVA STUDIO</p><h2>Больше возможностей<br>с NOVA</h2><p>Выбирай идею и начинай создавать.</p><button class="dark-button" type="button" data-screen-link="tools">Перейти <span>→</span></button></div><div class="catalog-art" aria-hidden="true">✿<span>✦</span></div></section>
-        <div class="section-heading catalog-heading"><h2>Популярные функции</h2></div>
-        <div class="catalog-list">
-          <button class="catalog-item" type="button" data-prompt="Помоги создать профессиональный сайт. Задай мне вопросы про его цель и аудиторию."><span class="catalog-icon globe">◎</span><span><b>Создание сайтов</b><small>Профессиональные сайты за минуты</small></span><span>›</span></button>
-          <button class="catalog-item" type="button" data-prompt="Предложи несколько визуальных идей и промптов для изображения на тему: "><span class="catalog-icon image-icon">▧</span><span><b>Генерация изображений</b><small>Свежие стили и идеи</small></span><span>›</span></button>
-          <button class="catalog-item" type="button" data-prompt="Помоги спроектировать AI-агента для следующей задачи: "><span class="catalog-icon agent-icon">◉</span><span><b>AI-агенты</b><small>Персональные помощники</small></span><span>›</span></button>
-          <button class="catalog-item" type="button" data-prompt="Предложи безопасную автоматизацию для этой задачи: "><span class="catalog-icon bolt-icon">ϟ</span><span><b>Автоматизация</b><small>Меньше рутины, больше идей</small></span><span>›</span></button>
+        <div class="catalog-hero">
+          <p class="eyebrow">NOVA · КАТАЛОГ</p><h1 id="catalog-title">Что<br>придумаем?</h1><p>Выбери направление — вместе начнём с простого.</p>
+          <div class="catalog-hero-art" aria-hidden="true"><span class="catalog-orbit"></span><span class="catalog-star">✦</span><span class="catalog-gem">✧</span></div>
         </div>
+
+        <section class="section-block service-block">
+          <div class="section-heading"><h2>Сервисы</h2><span class="section-caption">подключения позже</span></div>
+          <div class="service-list">
+            <div class="service-row"><span class="service-logo gmail">M</span><span><b>Почта</b><small>Идеи для писем и ответов</small></span><span class="coming-soon">Скоро</span></div>
+            <div class="service-row"><span class="service-logo docs">▤</span><span><b>Документы</b><small>Тексты, планы и материалы</small></span><span class="coming-soon">Скоро</span></div>
+            <div class="service-row"><span class="service-logo calendar">▦</span><span><b>Календарь и заметки</b><small>События и списки дел</small></span><span class="coming-soon">Скоро</span></div>
+            <div class="service-row"><span class="service-logo social">◎</span><span><b>Соцсети</b><small>Черновики постов и идей</small></span><span class="coming-soon">Скоро</span></div>
+          </div>
+          <p class="honest-note">Подключение внешних сервисов пока не настроено. Сейчас NOVA помогает прямо в этом чате.</p>
+        </section>
+
+        <section class="section-block skill-block">
+          <div class="section-heading"><h2>Топ умелки</h2><span class="section-caption">с чего начать</span></div>
+          <div class="top-skill-grid">
+            <button class="top-skill blue" type="button" data-prompt="Помоги придумать визуальную идею для моей задачи и составь подробное описание: "><b>Художник</b><span>идея и стиль для изображения</span><i>↗</i><span class="skill-doodle">✳</span></button>
+            <button class="top-skill gold" type="button" data-prompt="Помоги сравнить варианты покупки. Уточни бюджет, а затем составь критерии выбора: "><b>Шопинг-<br>ассистент</b><span>выбор по моим критериям</span><i>↗</i><span class="skill-doodle">◇</span></button>
+            <button class="top-skill green" type="button" data-prompt="Помоги продумать веб-сайт под мою задачу. Сначала задай один вопрос: "><b>Веб-<br>разработчик</b><span>структура сайта и план</span><i>↗</i><span class="skill-doodle">⌘</span></button>
+            <button class="top-skill violet" type="button" data-prompt="Помоги упорядочить мои дела и выбрать, что сделать сначала: "><b>Порядок<br>и планы</b><span>спокойный план на день</span><i>↗</i><span class="skill-doodle">☷</span></button>
+            <button class="top-skill green" type="button" data-prompt="открой калькулятор"><b>Компьютер</b><span>открыть приложение после подтверждения</span><i>↗</i><span class="skill-doodle">⌘</span></button>
+            <button class="top-skill gold" type="button" data-prompt="память"><b>Моя память</b><span>посмотреть сохранённые заметки</span><i>↗</i><span class="skill-doodle">✦</span></button>
+          </div>
+        </section>
+
+        <section class="section-block all-skills">
+          <div class="section-heading"><h2>Все умелки</h2><span class="section-caption">по задачам</span></div>
+          <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="skill-search" type="search" placeholder="Найти умелку…" autocomplete="off"></label>
+          <div class="skill-list" id="skill-list">
+            <div class="skill-group"><span class="skill-emoji">▤</span><div class="skill-group-head"><b>Порядок и планы</b><small>разложить и организовать</small></div><div class="skill-rows"><button type="button" data-prompt="Помоги собрать мои дела в список и расставить порядок: ">Собери хаос в список дел <span>›</span></button><button type="button" data-prompt="Помоги распланировать неделю без перегруза. Вот мои задачи: ">План на неделю <span>›</span></button><button type="button" data-prompt="Помоги выбрать три главные задачи на сегодня из этого списка: ">Что успеть сегодня <span>›</span></button><button type="button" data-prompt="Составь короткий текст-напоминание для этой задачи: ">Напоминание по задаче <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">⌘</span><div class="skill-group-head"><b>Компьютер</b><small>открыть приложение с подтверждением</small></div><div class="skill-rows"><button type="button" data-prompt="открой калькулятор">Открыть Калькулятор <span>›</span></button><button type="button" data-prompt="открой блокнот">Открыть Блокнот <span>›</span></button><button type="button" data-prompt="открой проводник">Открыть Проводник <span>›</span></button><button type="button" data-prompt="открой Paint">Открыть Paint <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">✦</span><div class="skill-group-head"><b>Память NOVA</b><small>заметки и история — под твоим контролем</small></div><div class="skill-rows"><button type="button" data-prompt="память">Посмотреть мои заметки <span>›</span></button><button type="button" data-prompt="запомни ">Сохранить личную заметку <span>›</span></button><button type="button" data-prompt="включи историю">Включить память диалога <span>›</span></button><button type="button" data-prompt="выключи историю">Выключить память диалога <span>›</span></button><button type="button" data-prompt="удали мою историю">Удалить мою память <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">✎</span><div class="skill-group-head"><b>Работа и проекты</b><small>продумать следующий шаг</small></div><div class="skill-rows"><button type="button" data-prompt="Помоги придумать структуру лендинга для этой идеи: ">Сделай план лендинга <span>›</span></button><button type="button" data-prompt="Помоги подготовить вежливый ответ клиенту по этой ситуации: ">Ответ клиенту по делу <span>›</span></button><button type="button" data-prompt="Помоги составить список полей для таблицы клиентов. Не добавляй реальные личные данные: ">Собери шаблон таблицы клиентов <span>›</span></button><button type="button" data-prompt="Помоги посчитать оплату за часы работы. Укажи только арифметику и покажи расчёт: ">Посчитай оплату по часам <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">▧</span><div class="skill-group-head"><b>Документы</b><small>сформулировать и разобраться</small></div><div class="skill-rows"><button type="button" data-prompt="Помоги составить резюме. Сначала спроси, на какую роль я его готовлю: ">Собери резюме <span>›</span></button><button type="button" data-prompt="Помоги написать деловое предложение. Сначала уточни адресата и цель: ">Коммерческое предложение <span>›</span></button><button type="button" data-prompt="Объясни этот фрагмент договора простыми словами. Не давай юридическое заключение: ">Объясни фрагмент документа <span>›</span></button><button type="button" data-prompt="Помоги подготовить нейтральный черновик обращения. Отметь места, где нужны проверенные факты: ">Черновик обращения <span>›</span></button><button type="button" data-prompt="Составь план презентации на тему: ">План презентации <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">◎</span><div class="skill-group-head"><b>Учёба</b><small>понять и выучить</small></div><div class="skill-rows"><button type="button" data-prompt="Объясни тему простыми словами, затем задай мне три вопроса для проверки: ">Объясни тему <span>›</span></button><button type="button" data-prompt="Помоги составить план подготовки к экзамену по теме: ">Подготовка к экзамену <span>›</span></button><button type="button" data-prompt="Сократи этот текст до короткого конспекта с главными идеями: ">Краткий конспект <span>›</span></button><button type="button" data-prompt="Помоги мне практиковать английский. Общайся на простом уровне и мягко исправляй ошибки: ">Практика английского <span>›</span></button><button type="button" data-prompt="Помоги разобраться с задачей, объясняя ход решения, а не только ответ: ">Разбери задачу по шагам <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">✿</span><div class="skill-group-head"><b>Контент и творчество</b><small>идеи для публикаций и визуала</small></div><div class="skill-rows"><button type="button" data-prompt="Составь контент-план на месяц для темы: ">Контент-план на месяц <span>›</span></button><button type="button" data-prompt="Напиши сценарий короткого вертикального видео на тему: ">Сценарий короткого видео <span>›</span></button><button type="button" data-prompt="Напиши пост для блога в таком стиле и для такой аудитории: ">Пост для блога <span>›</span></button><button type="button" data-prompt="Предложи три концепции обложки и опиши композицию: ">Идея обложки <span>›</span></button><button type="button" data-prompt="Опиши визуальный поток идей для картинки на тему. Нужен текстовый промпт, не готовое изображение: ">Промпт для картинки <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">⌕</span><div class="skill-group-head"><b>Покупки и дом</b><small>списки, идеи и сравнения</small></div><div class="skill-rows"><button type="button" data-prompt="Помоги составить список покупок на основе этого меню или плана: ">Список покупок <span>›</span></button><button type="button" data-prompt="Предложи идеи недорогого подарка. Сначала уточни интересы и бюджет: ">Подскажи подарок <span>›</span></button><button type="button" data-prompt="Найди варианты товара и сравни их по моим условиям: ">Сравни товары в интернете <span>›</span></button><button type="button" data-prompt="Помоги составить план уборки по комнатам и времени: ">План уборки <span>›</span></button><button type="button" data-prompt="Помоги понять инструкцию к технике. Вот модель и фрагмент инструкции: ">Разобраться с инструкцией <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">◇</span><div class="skill-group-head"><b>Стиль и вещи</b><small>сочетания из твоего гардероба</small></div><div class="skill-rows"><button type="button" data-prompt="Помоги собрать удобный образ из вещей, которые у меня есть: ">Собрать образ <span>›</span></button><button type="button" data-prompt="Составь список базовых вещей для сезона. Уточни погоду и мой стиль: ">Список вещей на сезон <span>›</span></button><button type="button" data-prompt="Помоги разобраться в составе косметики по списку ингредиентов. Не ставь диагнозов и не обещай лечебный эффект: ">Понять состав средства <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">⌂</span><div class="skill-group-head"><b>Семья и занятия</b><small>идеи для общего времени</small></div><div class="skill-rows"><button type="button" data-prompt="Придумай занятие на 15 минут для ребёнка такого возраста и с такими интересами: ">Идея занятия <span>›</span></button><button type="button" data-prompt="Предложи идеи простого семейного меню. Сначала спроси про аллергии и ограничения: ">Идеи семейного меню <span>›</span></button><button type="button" data-prompt="Помоги объяснить школьную тему простыми словами и придумай пример: ">Помощь с уроками <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">♡</span><div class="skill-group-head"><b>Самочувствие и привычки</b><small>бережная поддержка без диагнозов</small></div><div class="skill-rows"><button type="button" data-prompt="Помоги разложить мои мысли по полочкам и найти небольшой безопасный следующий шаг: ">Разобраться в мыслях <span>›</span></button><button type="button" data-prompt="Помоги подготовиться к непростому разговору. Предложи спокойные формулировки: ">Подготовиться к разговору <span>›</span></button><button type="button" data-prompt="Предложи несколько спокойных способов немного снизить напряжение прямо сейчас: ">Немного успокоиться <span>›</span></button><button type="button" data-prompt="Предложи лёгкий план движения и отдыха без подсчёта калорий и оценки внешности: ">Идеи движения и отдыха <span>›</span></button></div></div>
+            <div class="skill-group"><span class="skill-emoji">♫</span><div class="skill-group-head"><b>Отдых и развлечения</b><small>поиграть и повеселиться</small></div><div class="skill-rows"><button type="button" data-prompt="Проведи короткую викторину для компании на тему: ">Квиз для компании <span>›</span></button><button type="button" data-prompt="Предложи фильм или сериал для вечера. Сначала уточни жанр и возрастной рейтинг: ">Фильм на вечер <span>›</span></button><button type="button" data-prompt="Придумай игру на 15 минут для компании без специального реквизита: ">Игра на 15 минут <span>›</span></button><button type="button" data-prompt="Сделай шуточный гороскоп на неделю только для развлечения: ">Гороскоп ради шутки <span>›</span></button></div></div>
+          </div>
+          <p class="empty-search" id="empty-search" hidden>Ничего не нашлось. Попробуй другое слово.</p>
+          <p class="honest-note">Заметки и включённая история хранятся в локальной SQLite-базе без шифрования. Не сохраняй пароли и чужие личные данные. NOVA может написать черновик и помочь с планом; подключённых напоминаний, облачных дисков, почты и автоматических наблюдений пока нет.</p>
+        </section>
       </section>
 
-      <section class="screen" id="screen-services" data-screen="services" aria-labelledby="services-title">
-        <div class="page-heading"><div><p class="eyebrow">РАСШИРЯЙ ВОЗМОЖНОСТИ</p><h1 id="services-title">Сервисы</h1></div><button class="icon-button" type="button" data-action="settings" aria-label="Настройки сервисов">⚙</button></div>
-        <p class="page-lead">Подключай любимые сервисы для ещё больших возможностей.</p>
-        <div class="service-list">
-          <div class="service-row"><span class="service-logo gmail">M</span><span><b>Gmail</b><small>Почта и письма</small></span><span class="coming-soon">Скоро</span></div>
-          <div class="service-row"><span class="service-logo calendar">▦</span><span><b>Google Calendar</b><small>Календарь и события</small></span><span class="coming-soon">Скоро</span></div>
-          <div class="service-row"><span class="service-logo notion">N</span><span><b>Notion</b><small>Заметки и документы</small></span><span class="coming-soon">Скоро</span></div>
-          <div class="service-row"><span class="service-logo drive">▲</span><span><b>Google Drive</b><small>Файлы и материалы</small></span><span class="coming-soon">Скоро</span></div>
-        </div>
-        <div class="info-card"><span>✦</span><p>Подключение сервисов появится позже. Сейчас NOVA помогает прямо в этом чате.</p></div>
-      </section>
-
-      <section class="screen" id="screen-profile" data-screen="profile" aria-labelledby="profile-title">
+      <section class="screen profile-screen" id="screen-profile" data-screen="profile" aria-labelledby="profile-title">
         <div class="profile-hero"><button class="icon-button profile-settings" type="button" data-action="settings" aria-label="Настройки">⚙</button><div class="profile-avatar"><span id="profile-initial">N</span><i>✦</i></div><h1 id="profile-title">Мой профиль</h1><p id="profile-handle">Личное пространство NOVA</p></div>
-        <div class="stats-card profile-stats"><div><b>4</b><small>Проекта</small></div><i></i><div><b>12</b><small>Идей</small></div><i></i><div><b>✦</b><small>NOVA</small></div></div>
-        <div class="settings-list"><button type="button" data-action="profile-settings"><span>⚙</span><b>Настройки профиля</b><i>›</i></button><button type="button" data-screen-link="services"><span>◇</span><b>Сервисы</b><i>›</i></button><button type="button" data-action="theme"><span>◐</span><b>Тема оформления</b><small>Светлая</small></button><button type="button" data-action="about"><span>ⓘ</span><b>О приложении NOVA</b><i>›</i></button></div>
+        <div class="profile-card"><b>Мои идеи</b><span>Создавай запросы и возвращайся к проектам в чате с NOVA.</span><button class="primary-button" type="button" data-action="start">Начать разговор <span>↗</span></button></div>
+        <div class="settings-list"><button type="button" data-action="about"><span>✦</span><b>О приложении NOVA</b><i>›</i></button><button type="button" data-action="services-info"><span>◇</span><b>Подключение сервисов</b><small>Позже</small></button></div>
       </section>
 
-      <section class="screen" id="screen-chat" data-screen="chat" aria-labelledby="chat-title">
-        <div class="page-heading"><div><p class="eyebrow">ТВОЯ ИДЕЯ — ПЕРВЫЙ ШАГ</p><h1 id="chat-title">Чем помочь?</h1></div><span class="chat-spark">✦</span></div>
-        <p class="page-lead">Опиши задачу своими словами. Ответ NOVA появится в этом Telegram-чате.</p>
-        <div class="chat-suggestions"><button class="chat-chip" type="button" data-prompt="Составь план проекта из пяти простых шагов.">Составить план</button><button class="chat-chip" type="button" data-prompt="Помоги придумать идею для моего проекта. Сначала задай один вопрос.">Найти идею</button></div>
+      <section class="screen chat-screen" id="screen-chat" data-screen="chat" aria-labelledby="chat-title">
+        <button class="back-link" type="button" data-screen-link="home">← Назад</button>
+        <div class="chat-intro"><span class="chat-spark">✦</span><p class="eyebrow">NOVA СЛУШАЕТ</p><h1 id="chat-title">Чем помочь?</h1><p class="page-lead">Опиши задачу своими словами. Ответ появится в этом Telegram-чате.</p></div>
+        <div class="chat-suggestions"><button class="chat-chip" type="button" data-prompt="Составь план моей идеи из пяти простых шагов: ">Составить план</button><button class="chat-chip" type="button" data-prompt="Помоги придумать идею для моего проекта. Сначала задай один вопрос.">Найти идею</button></div>
         <form class="composer" id="prompt-form"><label class="visually-hidden" for="prompt">Запрос для NOVA</label><textarea id="prompt" name="prompt" rows="4" maxlength="2000" placeholder="Расскажи NOVA, что нужно сделать…" required></textarea><div class="composer-bottom"><span id="counter">0 / 2000</span><button class="send-button" id="send-button" type="submit"><span>Отправить</span><span aria-hidden="true">↑</span></button></div></form>
         <p class="note" id="status" role="status">Запрос отправится боту и вернётся в этот чат.</p>
       </section>
     </main>
 
-    <nav class="bottom-nav" aria-label="Основная навигация"><button class="nav-item active" type="button" data-screen-link="home"><span>⌂</span><small>Главная</small></button><button class="nav-item" type="button" data-screen-link="tools"><span>▦</span><small>Инструменты</small></button><button class="nav-item" type="button" data-screen-link="projects"><span>▱</span><small>Проекты</small></button><button class="nav-item" type="button" data-screen-link="profile"><span>♙</span><small>Профиль</small></button></nav>
+    <nav class="bottom-nav" aria-label="Основная навигация"><button class="nav-item active" type="button" data-screen-link="home"><span class="nav-home-icon">⌂</span><small>Главная</small></button><button class="nav-item" type="button" data-screen-link="catalog"><span class="nav-catalog-icon">▦</span><small>Каталог</small></button></nav>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

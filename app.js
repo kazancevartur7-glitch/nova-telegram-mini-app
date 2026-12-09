@@ -6,6 +6,8 @@
   const status = document.querySelector("#status");
   const sendButton = document.querySelector("#send-button");
   const toast = document.querySelector("#toast");
+  const searchInput = document.querySelector("#skill-search");
+  const emptySearch = document.querySelector("#empty-search");
   let toastTimer;
 
   if (tg) {
@@ -31,9 +33,24 @@
     const target = document.querySelector(`[data-screen="${screenName}"]`);
     if (!target) return;
     document.querySelectorAll(".screen").forEach((screen) => screen.classList.toggle("active", screen === target));
-    document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.screenLink === screenName));
+    const navScreen = screenName === "chat" || screenName === "profile" ? "" : screenName;
+    document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.screenLink === navScreen));
+    const bottomNav = document.querySelector(".bottom-nav");
+    if (bottomNav) bottomNav.hidden = !navScreen;
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (screenName === "chat") window.setTimeout(() => input?.focus({ preventScroll: true }), 180);
+  };
+
+  const searchSkills = () => {
+    const query = searchInput?.value.trim().toLocaleLowerCase("ru-RU") || "";
+    const groups = [...document.querySelectorAll(".skill-group")];
+    let visibleCount = 0;
+    groups.forEach((group) => {
+      const visible = group.textContent.toLocaleLowerCase("ru-RU").includes(query);
+      group.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+    if (emptySearch) emptySearch.hidden = visibleCount > 0;
   };
 
   const updateCounter = () => {
@@ -58,6 +75,8 @@
       goTo("chat");
     });
   });
+
+  searchInput?.addEventListener("input", searchSkills);
 
   document.querySelectorAll("[data-filter]").forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -84,7 +103,11 @@
           goTo("chat");
           break;
         case "search":
-          showToast("Поиск по инструментам скоро появится.");
+          goTo("catalog");
+          window.setTimeout(() => searchInput?.focus({ preventScroll: true }), 160);
+          break;
+        case "all-projects":
+          showToast("Это примеры. История запросов доступна в чате с NOVA.");
           break;
         case "notifications":
           showToast("Пока новых уведомлений нет.");
@@ -97,7 +120,10 @@
           showToast("Сейчас используется светлая тема.");
           break;
         case "about":
-          showToast("NOVA Mini App · версия 1.1");
+          showToast("NOVA Mini App · идеи и планы в Telegram");
+          break;
+        case "services-info":
+          showToast("Внешние сервисы пока не подключены.");
           break;
         default:
           break;
